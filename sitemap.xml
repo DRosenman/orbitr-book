@@ -2,94 +2,94 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://book.orbit-r.com/index.html</loc>
-    <lastmod>2026-12-14T00:16:29.703Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.624Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/01-why-simulate-gravity.html</loc>
-    <lastmod>2026-12-14T00:16:29.565Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.508Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/02-four-lines-to-an-orbit.html</loc>
-    <lastmod>2026-12-14T00:16:29.565Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.508Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/03-newton-and-the-n-body-problem.html</loc>
-    <lastmod>2026-12-14T00:16:29.566Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.509Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/04-the-two-body-problem.html</loc>
-    <lastmod>2026-12-14T00:16:29.566Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.509Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/05-integrators.html</loc>
-    <lastmod>2026-12-14T00:16:29.568Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.510Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/06-softening.html</loc>
-    <lastmod>2026-12-14T00:16:29.570Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.512Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/07-keplerian-elements.html</loc>
-    <lastmod>2026-12-14T00:16:29.572Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.514Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/08-the-solar-system.html</loc>
-    <lastmod>2026-12-14T00:16:29.573Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.514Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/09-binary-stars.html</loc>
-    <lastmod>2026-12-14T00:16:29.574Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.515Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/10-reference-frames.html</loc>
-    <lastmod>2026-12-14T00:16:29.574Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.516Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/11-chaos-and-the-three-body-problem.html</loc>
-    <lastmod>2026-12-14T00:16:29.578Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.518Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/12-energy-and-angular-momentum.html</loc>
-    <lastmod>2026-12-14T00:16:29.581Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.521Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/13-comets.html</loc>
-    <lastmod>2026-12-14T00:16:29.585Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.525Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/14-figures-for-papers-and-talks.html</loc>
-    <lastmod>2026-12-14T00:16:29.586Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.525Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/15-the-cpp-engine.html</loc>
-    <lastmod>2026-12-14T00:16:29.587Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.526Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/16-limits-and-extensions.html</loc>
-    <lastmod>2026-12-14T00:16:29.587Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.527Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/references.html</loc>
-    <lastmod>2026-12-14T00:16:29.703Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.624Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/A-r-basics.html</loc>
-    <lastmod>2026-12-14T00:16:29.589Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.528Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/B-math-background.html</loc>
-    <lastmod>2026-12-14T00:16:29.590Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.529Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/C-function-reference.html</loc>
-    <lastmod>2026-12-14T00:16:29.590Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.529Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/D-constants.html</loc>
-    <lastmod>2026-12-14T00:16:29.590Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.529Z</lastmod>
   </url>
   <url>
     <loc>https://book.orbit-r.com/about.html</loc>
-    <lastmod>2026-12-14T00:16:29.679Z</lastmod>
+    <lastmod>2026-12-14T00:24:02.603Z</lastmod>
   </url>
 </urlset>
