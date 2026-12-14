@@ -2,13 +2,9 @@
 
 ::: {.content-visible when-format="html"}
 ::: {.callout-note title="About this edition"}
-This is the first online edition of *Orbital Mechanics with R*, and it is a living document. The text will change in small ways over time: a clearer sentence, a corrected number, a figure that was improved, an example brought up to date when the orbitr package changes. What will not change is the structure. The chapters, their order, and their numbering are fixed, so a reference to "Chapter 5" or "Section 4.3" in a syllabus or a citation will keep pointing at the same thing.
+This is the first edition of *Orbital Mechanics with R*, and it lives entirely online. Changes to it will be kept to a minimum: errors will be corrected as they are found, but the chapters, their order, and their numbering are fixed, so a reference to "Chapter 5" or "Section 4.3" in a syllabus or a citation will keep pointing at the same thing. If a second edition is ever written, it will be published as its own website, and this one will stay as it is.
 
-A PDF of the book is available at <https://daverosenman.com/orbital-mechanics-with-r.pdf>, free, no account needed. The book is written to read best in a browser, but the PDF is there if you want it. This online version remains the edition of record, and it is subject to the minor changes described above.
-
-The goal of this book is not to make money. It is to be useful to undergraduates interested in computational astrophysics.
-
-Both this online edition and the PDF are free, and always will be. The text is licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/); read it, share it, cite it. All code in the book is MIT-licensed, like the package, and may be used freely. The package documentation is at <https://orbit-r.com>, the source for both the package and this book is at <https://github.com/DRosenman>, and the author is at <https://daverosenman.com>.
+The goal of this book is not to make money. It is to be useful to undergraduates interested in computational astrophysics. It is free, and always will be. The text is licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/); read it, share it, cite it. All code in the book is MIT-licensed, like the package, and may be used freely. The package documentation is at <https://orbit-r.com>, the source for both the package and this book is at <https://github.com/DRosenman>, and the author is at <https://daverosenman.com>.
 :::
 :::
 

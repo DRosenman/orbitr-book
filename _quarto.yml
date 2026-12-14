@@ -30,8 +30,8 @@ book:
     left: "Copyright 2026 [Dave Rosenman](about.qmd). The online edition is free to read under CC BY-NC-ND 4.0."
     center: "[orbit-r.com](https://orbit-r.com) · [GitHub](https://github.com/DRosenman) · [daverosenman.com](https://daverosenman.com)"
     right: "Built with [Quarto](https://quarto.org)."
-  cover-image: cover.png
-  cover-image-alt: "Cover of Orbital Mechanics with R: the orbitr hex logo over a star field"
+  cover-image: logo.svg
+  cover-image-alt: "The orbitr package logo: a sun and three orbiting planets in a hexagon"
   chapters:
     - index.qmd
     - part: "First Orbits"
