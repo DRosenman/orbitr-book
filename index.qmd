@@ -4,7 +4,7 @@
 ::: {.callout-note title="About this edition"}
 This is the first edition of *Orbital Mechanics with R*, and it lives entirely online. Changes to it will be kept to a minimum: errors will be corrected as they are found, but the chapters, their order, and their numbering are fixed, so a reference to "Chapter 5" or "Section 4.3" in a syllabus or a citation will keep pointing at the same thing. If a second edition is ever written, it will be published as its own website, and this one will stay as it is.
 
-The goal of this book is not to make money. It is to be useful to undergraduates interested in computational astrophysics. It is free, and always will be. The text is licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/); read it, share it, cite it. All code in the book is MIT-licensed, like the package, and may be used freely. The package documentation is at <https://orbit-r.com>, the source for both the package and this book is at <https://github.com/DRosenman>, and the author is at <https://daverosenman.com>.
+The book will always be free to read in full, right here on this site. The text is licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/); read it, share it, cite it. All code in the book is MIT-licensed, like the package, and may be used freely. The package documentation is at <https://orbit-r.com>, the source for both the package and this book is at <https://github.com/DRosenman>, and the author is at <https://daverosenman.com>.
 :::
 :::
 
