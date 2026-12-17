@@ -9,11 +9,42 @@ Planets, Binary Stars, Chaotic Systems, and the N-Body Problem with orbitr*.
 |---|---|---|
 | Free online (like r4ds.hadley.nz) | `quarto render --to html` | `_book/` — a website |
 | KDP paperback | `quarto render --to pdf` | `_book/Orbital-Mechanics-with-R.pdf` |
+| EPUB (e-book, e.g. for O'Reilly) | `quarto render --to epub` | `_book/Orbital-Mechanics-with-R.epub` |
 
 `quarto render` with no `--to` builds both. The chapters are identical; the
 few differences (a welcome box, live animations and 3D plots online, static
 snapshots in print) are marked with `::: {.content-visible when-format=...}`
 blocks and `eval: !expr knitr::is_html_output()` chunk options.
+
+### The EPUB edition
+
+The EPUB is built so that no equation is ever cut off on an e-reader:
+
+- Math is converted to MathML at build time (`html-math-method: mathml`), so
+  readers need no JavaScript and every equation stays real, scalable text.
+- Equations that were one long line (several results joined by `\qquad`, or a
+  long `=` chain) are written as `aligned`/`gathered` blocks, so they fit a
+  phone screen at the default font size. This changes the website and PDF
+  too, where the multi-line forms also read better on small screens.
+- `epub/epub.css` makes anything still too wide (one matrix in Chapter 5, or
+  any equation when the reader picks a very large font) scroll sideways
+  inside its own box instead of being clipped. Code wraps; tables scroll.
+- `epub/epub-math.lua` makes pandoc's MathML valid EPUB 3 (MathML 3) and keeps
+  fractions in multi-line equations full size, as in LaTeX.
+- Interactive output is not evaluated for EPUB (the `eval:` options in
+  Chapters 2 and 14 exclude it), so every figure is a static PNG; the app
+  walkthrough in the preface shows the QR code and link, as in print.
+
+Building it **with R** works like the other formats. To build it **without
+R** from the committed `_freeze/` (as the website CI does):
+
+```
+python3 tools/epub-freeze.py          # writes _freeze/*/execute-results/epub.json
+QUARTO_PROFILE=ci quarto render --to epub
+```
+
+Check the result with [EPUBCheck](https://github.com/w3c/epubcheck):
+`java -jar epubcheck.jar _book/Orbital-Mechanics-with-R.epub`.
 
 ### Publishing the website
 

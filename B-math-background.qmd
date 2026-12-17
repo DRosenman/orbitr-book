@@ -19,7 +19,10 @@ in italic, and the **unit vector** in the direction of $\mathbf{r}$ wears a hat,
 The **dot product** of two vectors is a number:
 
 $$
-\mathbf{a}\cdot\mathbf{b} = a_x b_x + a_y b_y + a_z b_z = |\mathbf{a}|\,|\mathbf{b}|\cos\theta,
+\begin{aligned}
+\mathbf{a}\cdot\mathbf{b} &= a_x b_x + a_y b_y + a_z b_z \\
+&= |\mathbf{a}|\,|\mathbf{b}|\cos\theta,
+\end{aligned}
 $$ {#eq-dot}
 
 where $\theta$ is the angle between them. It is commutative ($\mathbf{a}\cdot\mathbf{b} = \mathbf{b}\cdot\mathbf{a}$), distributes over addition, and is zero when the vectors are perpendicular. Two uses recur throughout the book. First, a vector dotted with itself is its squared length, $\mathbf{r}\cdot\mathbf{r} = r^2$, which is how the book gets from vector equations to scalar ones (Chapter 4's energy derivation). Second, the dot product with a unit vector picks out the component along that direction: $\mathbf{v}\cdot\hat{\mathbf{r}}$ is the part of the velocity that points radially.
@@ -29,7 +32,11 @@ where $\theta$ is the angle between them. It is commutative ($\mathbf{a}\cdot\ma
 The **cross product** of two vectors is a vector:
 
 $$
-\mathbf{a}\times\mathbf{b} = \big(a_y b_z - a_z b_y,\ a_z b_x - a_x b_z,\ a_x b_y - a_y b_x\big).
+\begin{aligned}
+\mathbf{a}\times\mathbf{b} = \big(&a_y b_z - a_z b_y, \\
+&a_z b_x - a_x b_z, \\
+&a_x b_y - a_y b_x\big).
+\end{aligned}
 $$ {#eq-cross}
 
 Its magnitude is $|\mathbf{a}|\,|\mathbf{b}|\sin\theta$, which is the area of the parallelogram the two vectors span (so $\tfrac12|\mathbf{a}\times\mathbf{b}|$ is the area of the triangle; Chapter 4 uses this for Kepler's second law). Its direction is perpendicular to both $\mathbf{a}$ and $\mathbf{b}$, by the right-hand rule: curl the fingers of your right hand from $\mathbf{a}$ toward $\mathbf{b}$ and the thumb points along $\mathbf{a}\times\mathbf{b}$. The properties the book uses:
@@ -67,9 +74,11 @@ A vector that changes with time is differentiated component by component: if $\m
 The product rules work for every kind of product, as long as the order of the factors is kept in the cross product:
 
 $$
-\frac{d}{dt}(f\mathbf{a}) = \dot f\,\mathbf{a} + f\,\dot{\mathbf{a}}, \qquad
-\frac{d}{dt}(\mathbf{a}\cdot\mathbf{b}) = \dot{\mathbf{a}}\cdot\mathbf{b} + \mathbf{a}\cdot\dot{\mathbf{b}}, \qquad
-\frac{d}{dt}(\mathbf{a}\times\mathbf{b}) = \dot{\mathbf{a}}\times\mathbf{b} + \mathbf{a}\times\dot{\mathbf{b}}.
+\begin{aligned}
+\frac{d}{dt}(f\mathbf{a}) &= \dot f\,\mathbf{a} + f\,\dot{\mathbf{a}}, \\
+\frac{d}{dt}(\mathbf{a}\cdot\mathbf{b}) &= \dot{\mathbf{a}}\cdot\mathbf{b} + \mathbf{a}\cdot\dot{\mathbf{b}}, \\
+\frac{d}{dt}(\mathbf{a}\times\mathbf{b}) &= \dot{\mathbf{a}}\times\mathbf{b} + \mathbf{a}\times\dot{\mathbf{b}}.
+\end{aligned}
 $$ {#eq-vector-product-rules}
 
 Two consequences do a lot of work in Chapter 4.
@@ -97,7 +106,10 @@ A function of a vector, like the potential $-\mu/r$, is differentiated through t
 Two-body orbits are planar (Chapter 4 proves it), so most of the book's geometry lives in a plane, where a point can be given either by Cartesian coordinates $(x, y)$ or by its distance $r$ from the origin and its angle $\theta$ from the $x$ axis:
 
 $$
-x = r\cos\theta, \qquad y = r\sin\theta, \qquad r = \sqrt{x^2+y^2}, \qquad \theta = \operatorname{atan2}(y, x).
+\begin{gathered}
+x = r\cos\theta, \qquad y = r\sin\theta, \\
+r = \sqrt{x^2+y^2}, \qquad \theta = \operatorname{atan2}(y, x).
+\end{gathered}
 $$
 
 The orbit equation of Chapter 4 is a relation between $r$ and $\theta$. To differentiate it you need the velocity in polar form. Define the unit vectors $\hat{\mathbf{r}} = (\cos\theta, \sin\theta)$, pointing outward, and $\hat{\boldsymbol{\theta}} = (-\sin\theta, \cos\theta)$, pointing in the direction of increasing $\theta$. Unlike the Cartesian unit vectors, these rotate as the point moves: $\dot{\hat{\mathbf{r}}} = \dot\theta\,\hat{\boldsymbol{\theta}}$ and $\dot{\hat{\boldsymbol{\theta}}} = -\dot\theta\,\hat{\mathbf{r}}$. Differentiating $\mathbf{r} = r\hat{\mathbf{r}}$ with the product rule,
@@ -115,7 +127,10 @@ Every two-body orbit is a conic section: the curve you get by slicing a cone wit
 An **ellipse** is the set of points whose distances to two fixed points, the **foci**, add up to a constant, $2a$. It has a longest diameter $2a$ (the major axis) and a shortest $2b$ (the minor axis); $a$ is the **semi-major axis** and $b$ the **semi-minor axis**. The foci lie on the major axis at a distance $c = \sqrt{a^2 - b^2}$ from the center, and the **eccentricity** is $e = c/a$, between 0 (a circle, both foci at the center) and 1 (a degenerate line). The relations the book uses:
 
 $$
-b = a\sqrt{1-e^2}, \qquad \text{area} = \pi a b, \qquad r_{\min} = a(1-e), \qquad r_{\max} = a(1+e),
+\begin{gathered}
+b = a\sqrt{1-e^2}, \qquad \text{area} = \pi a b, \\
+r_{\min} = a(1-e), \qquad r_{\max} = a(1+e),
+\end{gathered}
 $$ {#eq-ellipse-facts}
 
 where $r_{\min}$ and $r_{\max}$ are the nearest and farthest distances from a focus (periapsis and apoapsis, when the focus is a star). With the origin at one focus and $\nu$ the angle from the direction of the nearest point, the ellipse is
@@ -133,7 +148,10 @@ The same equation with $e = 1$ describes a **parabola**, which reaches infinity 
 If a function is smooth, its value a short distance ahead can be built from its derivatives at the current point:
 
 $$
-f(t + \Delta t) = f(t) + f'(t)\,\Delta t + \frac{f''(t)}{2}\,\Delta t^2 + \frac{f'''(t)}{6}\,\Delta t^3 + \cdots
+\begin{aligned}
+f(t + \Delta t) &= f(t) + f'(t)\,\Delta t + \frac{f''(t)}{2}\,\Delta t^2 \\
+&\quad + \frac{f'''(t)}{6}\,\Delta t^3 + \cdots
+\end{aligned}
 $$ {#eq-taylor-general}
 
 The general term is $f^{(n)}(t)\,\Delta t^n/n!$. For the position of a body this reads $\mathbf{r}(t+\Delta t) = \mathbf{r} + \mathbf{v}\Delta t + \tfrac12\mathbf{a}\Delta t^2 + \cdots$, which is where every integrator in Chapter 5 comes from: an integrator is a decision about where to cut the series off and what to do about the terms you cut.
@@ -143,7 +161,10 @@ The **big-O** notation summarizes the size of what was cut. Writing "$+\,O(\Delt
 Three special cases of @eq-taylor-general appear so often that it is worth knowing them by sight, with $x$ small:
 
 $$
-(1 + x)^n \approx 1 + nx, \qquad \sin x \approx x, \qquad e^x \approx 1 + x.
+\begin{gathered}
+(1 + x)^n \approx 1 + nx, \\
+\sin x \approx x, \qquad e^x \approx 1 + x.
+\end{gathered}
 $$ {#eq-common-approximations}
 
 The first, the **binomial approximation**, is how Chapter 6 estimates the cost of softening: $(1 + \varepsilon^2/r^2)^{-3/2} \approx 1 - \tfrac32\,\varepsilon^2/r^2$. The last is how a small growth rate turns into exponential growth over many steps: multiplying by $(1 + x)$ a total of $N$ times gives $(1+x)^N \approx e^{Nx}$.
@@ -181,8 +202,10 @@ $$
 and the three-dimensional rotations about the $z$ and $x$ axes are this block embedded in the $3\times3$ identity:
 
 $$
-R_z(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad
-R_x(\theta) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix}.
+\begin{aligned}
+R_z(\theta) &= \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix}, \\[4pt]
+R_x(\theta) &= \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix}.
+\end{aligned}
 $$ {#eq-rotation-matrices}
 
 Rotations preserve lengths and angles. Their inverse is their transpose ($R^{-1} = R^{T}$), so undoing a rotation costs nothing. The sign convention here, that $R(\theta)$ rotates the *vector* counterclockwise by $\theta$, is the one the package uses; some texts instead rotate the coordinate axes, which is the same matrix with $-\theta$.

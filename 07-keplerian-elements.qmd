@@ -25,8 +25,10 @@ All angles are in degrees in the package's arguments and in radians in this chap
 Set up coordinates in the orbital plane with the $x$ axis pointing toward periapsis and the $y$ axis $90°$ ahead in the direction of motion. This is the *perifocal* frame. In it the position is simply polar coordinates with the orbit equation @eq-orbit-a for the radius:
 
 $$
-r = \frac{a(1-e^2)}{1 + e\cos\nu}, \qquad
-\mathbf{r}_{\mathrm{pf}} = \big(r\cos\nu,\ r\sin\nu,\ 0\big).
+\begin{aligned}
+r &= \frac{a(1-e^2)}{1 + e\cos\nu}, \\
+\mathbf{r}_{\mathrm{pf}} &= \big(r\cos\nu,\ r\sin\nu,\ 0\big).
+\end{aligned}
 $$ {#eq-pf-position}
 
 The velocity takes a short derivation. Differentiate the position:
@@ -45,15 +47,21 @@ $$
 For $\dot r$, differentiate $r = p/(1+e\cos\nu)$ with respect to time:
 
 $$
-\dot r = \frac{p\,e\sin\nu\,\dot\nu}{(1+e\cos\nu)^2} = \frac{r^2 e\sin\nu}{p}\,\dot\nu = \frac{r^2 e\sin\nu}{p}\cdot\frac{h}{r^2} = \frac{h e}{p}\sin\nu = \frac{\mu}{h}\,e\sin\nu.
+\begin{aligned}
+\dot r &= \frac{p\,e\sin\nu\,\dot\nu}{(1+e\cos\nu)^2} = \frac{r^2 e\sin\nu}{p}\,\dot\nu \\
+&= \frac{r^2 e\sin\nu}{p}\cdot\frac{h}{r^2} = \frac{h e}{p}\sin\nu \\
+&= \frac{\mu}{h}\,e\sin\nu.
+\end{aligned}
 $$
 
 Substituting both into the velocity components and simplifying (the $e\sin\nu\cos\nu$ terms cancel in $\dot x$, and $\sin^2\nu + \cos^2\nu = 1$ collapses $\dot y$):
 
 $$
-\dot x_{\mathrm{pf}} = -\frac{\mu}{h}\sin\nu, \qquad
-\dot y_{\mathrm{pf}} = \frac{\mu}{h}\,(e + \cos\nu), \qquad
-h = \sqrt{\mu\,a(1-e^2)}.
+\begin{aligned}
+\dot x_{\mathrm{pf}} &= -\frac{\mu}{h}\sin\nu, \\
+\dot y_{\mathrm{pf}} &= \frac{\mu}{h}\,(e + \cos\nu), \\
+h &= \sqrt{\mu\,a(1-e^2)}.
+\end{aligned}
 $$ {#eq-pf-velocity}
 
 These are the formulas in the package documentation. They have a nice interpretation: in the perifocal frame the velocity vector traces a *circle* of radius $\mu/h$ centered at $(0, \mu e/h)$ as the body goes around. That is Hamilton's hodograph theorem, and it is another way of saying the eccentricity vector is conserved.
@@ -73,15 +81,19 @@ Start with the orbit lying in the reference plane with periapsis along $+x$; tha
 With the standard rotation matrices
 
 $$
-R_z(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad
-R_x(\theta) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix},
+\begin{aligned}
+R_z(\theta) &= \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix}, \\[4pt]
+R_x(\theta) &= \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix},
+\end{aligned}
 $$
 
 the combined transformation is
 
 $$
-\mathbf{r} = R_z(\Omega)\,R_x(i)\,R_z(\omega)\,\mathbf{r}_{\mathrm{pf}}, \qquad
-\mathbf{v} = R_z(\Omega)\,R_x(i)\,R_z(\omega)\,\mathbf{v}_{\mathrm{pf}}.
+\begin{aligned}
+\mathbf{r} &= R_z(\Omega)\,R_x(i)\,R_z(\omega)\,\mathbf{r}_{\mathrm{pf}}, \\
+\mathbf{v} &= R_z(\Omega)\,R_x(i)\,R_z(\omega)\,\mathbf{v}_{\mathrm{pf}}.
+\end{aligned}
 $$ {#eq-rotations}
 
 Matrices act right to left, so $R_z(\omega)$ is applied first, which matches the list above. The package documentation writes the same product as $R_z(-\Omega)R_x(-i)R_z(-\omega)$; the sign difference is a convention about whether a rotation matrix rotates the vector or the coordinate axes, and the two descriptions produce the same state vector. The code below is the test of that claim.
@@ -266,8 +278,10 @@ $$
 where $t_p$ is the time of periapsis. The link between $M$ and $\nu$ goes through a third angle, the *eccentric anomaly* $E$, defined geometrically: draw the circle of radius $a$ that circumscribes the ellipse, project the body's position straight up (perpendicular to the major axis) onto that circle, and $E$ is the angle of that projected point from the center of the ellipse. Standard ellipse geometry then gives
 
 $$
-r = a(1 - e\cos E), \qquad
+\begin{gathered}
+r = a(1 - e\cos E), \\
 \tan\frac{\nu}{2} = \sqrt{\frac{1+e}{1-e}}\,\tan\frac{E}{2}.
+\end{gathered}
 $$ {#eq-eccentric-anomaly}
 
 The area swept from periapsis, computed in the auxiliary circle and scaled by $b/a$, comes out to $\tfrac12 ab\,(E - e\sin E)$. Kepler's second law says the area swept is also $\pi ab \cdot (t-t_p)/T = \tfrac12 ab\,M$. Equating them:

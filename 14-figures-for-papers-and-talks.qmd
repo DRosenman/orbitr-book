@@ -164,7 +164,7 @@ Any system with motion out of the plane dispatches to plotly automatically, and 
 
 ```{r}
 #| label: fig-3d-solar
-#| eval: !expr knitr::is_html_output()
+#| eval: !expr knitr::is_html_output(excludes = c("epub", "epub2", "epub3"))
 #| fig-cap: "The solar system in 3D (interactive in the online edition): drag to rotate, scroll to zoom, hover for the time stamp."
 load_solar_system() |>
   remove_body("Moon") |>
@@ -188,7 +188,7 @@ When you need more than the convenience function offers, build the plotly figure
 
 ```{r}
 #| label: anim-inner-ch14
-#| eval: !expr knitr::is_html_output()
+#| eval: !expr knitr::is_html_output(excludes = c("epub", "epub2", "epub3"))
 anim <- animate_system(inner, fps = 20, duration = 8, trails = TRUE)
 anim
 ```

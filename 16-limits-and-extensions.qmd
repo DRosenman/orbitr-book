@@ -54,7 +54,10 @@ Every force the package knows is in the kernel of Chapter 15. Three others matte
 Sunlight carries momentum, and a small body absorbing it feels a force directed away from the Sun that falls off as $1/r^2$, exactly like gravity. For a body of mass $m$ and cross-section $A$ at distance $r$, $F = L_\odot A/(4\pi r^2 c)$, where $L_\odot$ is the Sun's luminosity. Because it has the same $r$-dependence as gravity, radiation pressure does not change the *shape* of the orbit equation at all; it just reduces the effective gravitational parameter:
 
 $$
-\mu_{\mathrm{eff}} = GM_\odot\,(1 - \beta), \qquad \beta = \frac{F_{\mathrm{rad}}}{F_{\mathrm{grav}}} = \frac{L_\odot A}{4\pi c\,GM_\odot\,m}.
+\begin{aligned}
+\mu_{\mathrm{eff}} &= GM_\odot\,(1 - \beta), \\
+\beta &= \frac{F_{\mathrm{rad}}}{F_{\mathrm{grav}}} = \frac{L_\odot A}{4\pi c\,GM_\odot\,m}.
+\end{aligned}
 $$ {#eq-beta}
 
 $\beta$ depends on $A/m$, so it is tiny for a planet and large for dust. For a sphere of density $\rho$ and radius $s$, $A/m = 3/(4\rho s)$, which works out to $\beta \approx 0.57/(\rho s)$ with $\rho$ in g/cm$^3$ and $s$ in microns: a micron-sized grain, rocky or icy, feels sunlight at a sizable fraction of gravity.
@@ -148,8 +151,10 @@ $$ {#eq-j2}
 where $\theta$ is the angle from the rotation axis, $R$ is the equatorial radius, and $J_2$ is a dimensionless number that measures the bulge: $1.083\times10^{-3}$ for Earth, $14.7\times10^{-3}$ for Jupiter, $0.2\times10^{-3}$ for the Moon. The force is no longer central, so angular momentum about the center is not conserved, and the orbit's elements drift: the node $\Omega$ regresses and the perigee $\omega$ advances, at rates that average to
 
 $$
-\dot\Omega = -\frac{3}{2}\,n\,J_2\left(\frac{R}{a}\right)^2\frac{\cos i}{(1-e^2)^2}, \qquad
-\dot\omega = \frac{3}{4}\,n\,J_2\left(\frac{R}{a}\right)^2\frac{5\cos^2 i - 1}{(1-e^2)^2},
+\begin{aligned}
+\dot\Omega &= -\frac{3}{2}\,n\,J_2\left(\frac{R}{a}\right)^2\frac{\cos i}{(1-e^2)^2}, \\
+\dot\omega &= \frac{3}{4}\,n\,J_2\left(\frac{R}{a}\right)^2\frac{5\cos^2 i - 1}{(1-e^2)^2},
+\end{aligned}
 $$ {#eq-j2-rates}
 
 with $n = 2\pi/T$ the mean motion. For the International Space Station:

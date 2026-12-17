@@ -200,7 +200,10 @@ Twice every 41 days the two suns line up (separation near zero, one eclipsing th
 Every frame so far has been a translation: the origin moves, the axes do not turn. There is one more kind of frame that matters in orbital mechanics, and it is the one in which a binary star, or the Sun and Jupiter, stand *still*: a frame that rotates with them. In a rotating frame the dynamics picks up centrifugal and Coriolis terms, and the five famous equilibrium points of the three-body problem, the Lagrange points, are the places where those terms balance gravity. The package has no rotating-frame function, but dplyr does not need one. If the frame rotates at angular rate $\omega$ about the $z$ axis, the co-rotating coordinates are
 
 $$
-x' = x\cos\omega t + y\sin\omega t, \qquad y' = -x\sin\omega t + y\cos\omega t,
+\begin{aligned}
+x' &= x\cos\omega t + y\sin\omega t, \\
+y' &= -x\sin\omega t + y\cos\omega t,
+\end{aligned}
 $$ {#eq-corotating}
 
 which just undoes the rotation that has accumulated by time $t$.

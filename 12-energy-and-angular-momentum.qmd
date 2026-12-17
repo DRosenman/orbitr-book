@@ -22,7 +22,11 @@ Every force appears twice with opposite signs. The center of mass moves in a str
 **Angular momentum.** $\mathbf{L} = \sum_j m_j\,\mathbf{r}_j\times\mathbf{v}_j$, and since $\mathbf{v}_j\times\mathbf{v}_j = 0$,
 
 $$
-\dot{\mathbf{L}} = \sum_j \mathbf{r}_j\times m_j\mathbf{a}_j = \sum_{j<k}\left(\mathbf{r}_j\times\mathbf{F}_{jk} + \mathbf{r}_k\times\mathbf{F}_{kj}\right) = \sum_{j<k}\left(\mathbf{r}_j - \mathbf{r}_k\right)\times\mathbf{F}_{jk} = \mathbf{0},
+\begin{aligned}
+\dot{\mathbf{L}} &= \sum_j \mathbf{r}_j\times m_j\mathbf{a}_j \\
+&= \sum_{j<k}\left(\mathbf{r}_j\times\mathbf{F}_{jk} + \mathbf{r}_k\times\mathbf{F}_{kj}\right) \\
+&= \sum_{j<k}\left(\mathbf{r}_j - \mathbf{r}_k\right)\times\mathbf{F}_{jk} = \mathbf{0},
+\end{aligned}
 $$
 
 because $\mathbf{F}_{jk}$ is parallel to $\mathbf{r}_j - \mathbf{r}_k$. Antisymmetry collapses the two terms of each pair into one; centrality kills it.

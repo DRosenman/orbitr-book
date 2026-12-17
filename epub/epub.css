@@ -1,0 +1,57 @@
+/* EPUB edition styles (see format: epub in _quarto.yml).
+   Goal: no equation, code line, table or figure is ever clipped on a narrow
+   reading screen. Wide content scrolls sideways inside its own box instead. */
+
+/* --- Display math ------------------------------------------------------ */
+/* Pandoc's EPUB writer emits <math display="block"> directly, wrapped in
+   <span id="eq-..."> when the equation is numbered (the number is part of
+   the math, after a \qquad). */
+math[display="block"] {
+  display: block math;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 0.6em 0;
+  padding: 0.1em 0;        /* room for tall delimiters, so nothing is shaved */
+}
+span[id^="eq-"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+/* Inline math may wrap with the surrounding text, never overflow it. */
+math { max-width: 100%; }
+
+/* --- Code ---------------------------------------------------------------- */
+pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font-size: 0.85em;
+  line-height: 1.35;
+  padding: 0.5em;
+  border-left: 3px solid #ccc;
+}
+code { overflow-wrap: anywhere; }
+
+/* --- Figures and tables ------------------------------------------------- */
+img, svg { max-width: 100%; height: auto; }
+figure { margin: 1em 0; }
+figcaption { font-size: 0.9em; }
+table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+th, td { padding: 0.2em 0.5em; border-bottom: 1px solid #ddd; }
+
+/* --- Callouts (Quarto renders them as plain divs in EPUB) ---------------- */
+div.callout {
+  border-left: 4px solid #888;
+  padding: 0.2em 0.8em;
+  margin: 1em 0;
+}

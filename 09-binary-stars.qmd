@@ -18,8 +18,10 @@ $$ {#eq-binary-radii}
 so the heavier star makes the smaller circle. The speeds scale the same way, $v_A = u\,m_B/(m_A+m_B)$ and $v_B = u\,m_A/(m_A+m_B)$, and substituting $u$:
 
 $$
-v_A = \sqrt{\frac{G\,m_B^2}{(m_A + m_B)\,d}}, \qquad
-v_B = \sqrt{\frac{G\,m_A^2}{(m_A + m_B)\,d}}.
+\begin{aligned}
+v_A &= \sqrt{\frac{G\,m_B^2}{(m_A + m_B)\,d}}, \\
+v_B &= \sqrt{\frac{G\,m_A^2}{(m_A + m_B)\,d}}.
+\end{aligned}
 $$ {#eq-binary-speeds}
 
 These are the formulas in the documentation. Note what they say: the star you are computing the speed *of* appears only in the denominator, inside the total mass; the numerator has the mass of the *other* star. A light companion barely moves the heavy primary. The momenta $m_A v_A$ and $m_B v_B$ are equal, so with the stars on opposite sides moving in opposite directions, the total momentum is zero and the center of mass stays at the origin. The period, from Kepler's third law with $a = d$, is $T = 2\pi\sqrt{d^3/G(m_A+m_B)}$ for both stars; they must have the same period, since they are always opposite each other.
@@ -147,8 +149,12 @@ The transit method finds planets by the dip in a star's brightness when the plan
 A planet orbiting a binary can only survive if it is far enough out that the two stars act like one. Too close, and the alternating pulls of the stars as they go around pump energy into the planet's orbit until it is ejected or thrown into one of the stars. The boundary is not sharp, and it depends on the binary's mass ratio and eccentricity, but it is roughly two to four times the binary's separation. Holman and Wiegert [@holman1999] ran thousands of three-body simulations and fitted a formula for the critical semi-major axis:
 
 $$
-\frac{a_{\mathrm{crit}}}{a_{\mathrm{bin}}} = 1.60 + 5.10\,e - 2.22\,e^2 + 4.12\,q - 4.27\,e q - 5.09\,q^2 + 4.61\,e^2 q^2,
-\qquad q = \frac{m_B}{m_A + m_B}.
+\begin{aligned}
+\frac{a_{\mathrm{crit}}}{a_{\mathrm{bin}}} &= 1.60 + 5.10\,e - 2.22\,e^2 \\
+&\quad + 4.12\,q - 4.27\,e q - 5.09\,q^2 \\
+&\quad + 4.61\,e^2 q^2, \\
+q &= \frac{m_B}{m_A + m_B}.
+\end{aligned}
 $$ {#eq-holman-wiegert}
 
 For Kepler-16, $q = 0.22$ and $e = 0.16$ give $a_{\mathrm{crit}} \approx 2.9\,a_{\mathrm{bin}}$, or 0.65 AU. The planet is at 0.705 AU, nine percent outside the line. It is one of the closest-in circumbinary planets known, and it sits almost exactly where the stability boundary says a planet can sit.

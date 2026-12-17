@@ -1,6 +1,6 @@
 # Preface {.unnumbered}
 
-::: {.content-visible when-format="html"}
+::: {.content-visible when-format="html:js"}
 ::: {.callout-note title="About this edition"}
 This is the first edition of *Orbital Mechanics with R*, and it lives entirely online. Changes to it will be kept to a minimum: errors will be corrected as they are found, but the chapters, their order, and their numbering are fixed, so a reference to "Chapter 5" or "Section 4.3" in a syllabus or a citation will keep pointing at the same thing. If a second edition is ever written, it will be published as its own website, and this one will stay as it is.
 
@@ -87,11 +87,11 @@ sqrt(gravitational_constant * mass_earth / distance_earth_moon)
 
 Two kinds of output from orbitr do not survive the trip to paper. Interactive 3D plots (`plot_orbits_3d()`, and `plot_orbits()` whenever a body moves in $z$) are plotly widgets, and animations (`animate_system()`) are GIFs. Throughout the book I use static ggplot2 figures, which are the same in every edition, and pass `three_d = FALSE` wherever a system has three-dimensional motion so that the figure stays flat.
 
-::: {.content-visible when-format="pdf"}
+::: {.content-visible unless-format="html:js"}
 Where the text discusses an animation or an interactive plot, the printed book shows the call you would make and a static snapshot from `plot_system()` in place of the result. The online edition at <https://book.orbit-r.com> shows them live.
 :::
 
-::: {.content-visible when-format="html"}
+::: {.content-visible when-format="html:js"}
 In a few places this online edition shows the animation or the interactive 3D plot itself; the printed edition replaces those with static snapshots. On your own screen, drop the `three_d = FALSE` argument from any figure and spin the orbits around.
 :::
 
@@ -109,7 +109,7 @@ Boxes marked **Where it comes from** give the history of a method or a formula: 
 
 Before any code, it helps to have *seen* an orbit respond to a change: a planet given a little more speed and swinging out into an ellipse, a time step pushed too far and the orbit falling apart. The orbitr app is the package with a control panel on it. It runs in a browser, needs no installation, and does nothing the code in this book cannot do, which is the point: every control in it corresponds to an argument of a function you will meet in Chapter 2, and when you later type `add_body("Moon", mass = mass_moon, x = distance_earth_moon, vy = speed_moon)` you will already know what happens when that `vy` goes up. The app's **Code** tab makes that correspondence explicit: whatever system you have set up, it shows the R code that produces exactly what is on the screen. Set up a system by clicking, read the code, paste it into R, and you have run your first simulation.
 
-::: {.content-visible when-format="pdf"}
+::: {.content-visible unless-format="html:js"}
 The app is at <https://daverosenman.shinyapps.io/orbitr/>, or scan the code below. The online edition of this book at <https://book.orbit-r.com> embeds it in this page, with a guided walkthrough of what to try.
 
 ![](qr-app.png){width="38%" fig-align="center"}
@@ -117,7 +117,7 @@ The app is at <https://daverosenman.shinyapps.io/orbitr/>, or scan the code belo
 Ten minutes with it is a good investment before Chapter 2. Suggested experiments, in order: pick a preset system and run it as is; change one body's starting speed by ten percent in each direction and run again; shorten and lengthen the time step until something looks wrong; switch the integrator from Verlet to Euler and run the same system. After each one, open the Code tab and see which argument changed. Chapters 4 and 5 explain what you just saw.
 :::
 
-::: {.content-visible when-format="html"}
+::: {.content-visible when-format="html:js"}
 
 <!-- DAVE: confirm the app's actual controls and panels before publishing; the
      walkthrough below describes the typical layout (presets, body table,

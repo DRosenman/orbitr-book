@@ -29,8 +29,10 @@ Two coupled equations in six coordinates have become one equation in three. It s
 What happened to the other three coordinates? Add $m_1$ times the first equation to $m_2$ times the second: the right-hand sides cancel, so the center of mass $\mathbf{R} = (m_1\mathbf{r}_1 + m_2\mathbf{r}_2)/(m_1+m_2)$ has $\ddot{\mathbf{R}} = 0$. It moves in a straight line at constant velocity, which is the drift we met in Chapter 2. Given $\mathbf{R}$ and $\mathbf{r}$, the individual positions are
 
 $$
-\mathbf{r}_1 = \mathbf{R} - \frac{m_2}{m_1+m_2}\,\mathbf{r}, \qquad
-\mathbf{r}_2 = \mathbf{R} + \frac{m_1}{m_1+m_2}\,\mathbf{r}.
+\begin{aligned}
+\mathbf{r}_1 &= \mathbf{R} - \frac{m_2}{m_1+m_2}\,\mathbf{r}, \\
+\mathbf{r}_2 &= \mathbf{R} + \frac{m_1}{m_1+m_2}\,\mathbf{r}.
+\end{aligned}
 $$ {#eq-individual}
 
 Both bodies trace the same shape of orbit around the center of mass, scaled by the mass ratio. In Chapter 2's fixed Earth-Moon system, Earth's little circle had a radius $m_{\mathrm{Moon}}/(m_{\mathrm{Earth}}+m_{\mathrm{Moon}}) \approx 1/82$ of the Moon's.
@@ -151,13 +153,19 @@ Kepler extracted his first two laws from Tycho Brahe's observations of Mars, pub
 An ellipse has a longest diameter, the major axis, of length $2a$; $a$ is the semi-major axis. From @eq-orbit the nearest and farthest points are at $\nu = 0$ and $\nu = \pi$:
 
 $$
-r_p = \frac{p}{1+e}, \qquad r_a = \frac{p}{1-e}, \qquad a = \frac{r_p + r_a}{2} = \frac{p}{1-e^2}.
+\begin{gathered}
+r_p = \frac{p}{1+e}, \qquad r_a = \frac{p}{1-e}, \\
+a = \frac{r_p + r_a}{2} = \frac{p}{1-e^2}.
+\end{gathered}
 $$
 
 So $p = a(1-e^2)$, and the orbit equation takes the form the package uses:
 
 $$
-r = \frac{a(1-e^2)}{1+e\cos\nu}, \qquad r_p = a(1-e), \qquad r_a = a(1+e).
+\begin{gathered}
+r = \frac{a(1-e^2)}{1+e\cos\nu}, \\
+r_p = a(1-e), \qquad r_a = a(1+e).
+\end{gathered}
 $$ {#eq-orbit-a}
 
 The semi-minor axis is $b = a\sqrt{1-e^2}$. Two more facts fall out of these. First, given any two-body orbit, you can read off its eccentricity from its extreme distances alone:

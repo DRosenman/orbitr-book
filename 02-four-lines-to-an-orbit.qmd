@@ -252,7 +252,7 @@ The `time` argument is in simulation seconds and snaps to the nearest available 
 
 ```{r}
 #| label: anim-inner
-#| eval: !expr knitr::is_html_output()
+#| eval: !expr knitr::is_html_output(excludes = c("epub", "epub2", "epub3"))
 #| fig-cap: "One Earth year of the inner solar system, animated (online edition)."
 animate_system(inner, fps = 15, duration = 6, trails = TRUE)
 ```

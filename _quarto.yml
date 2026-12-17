@@ -95,6 +95,31 @@ format:
     smooth-scroll: true
     link-external-newwindow: true
 
+  # --- EPUB edition (reflowable e-book, e.g. for O'Reilly) ---
+  # Math is converted to MathML at build time, so readers need no JavaScript
+  # and nothing is rasterised. Wide equations are split into aligned lines in
+  # the source; epub/epub.css lets anything still too wide scroll instead of
+  # being clipped. Interactive plotly/gganimate output is not evaluated for
+  # EPUB (see the `eval:` options in Chapters 2 and 14), so every figure is a
+  # static PNG.
+  epub:
+    html-math-method: mathml
+    epub-cover-image: cover.png
+    css: epub/epub.css
+    filters:
+      - quarto              # number equations first,
+      - epub/epub-math.lua  # then make their MathML EPUB-valid
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    fig-width: 6
+    fig-height: 4.2
+    fig-format: png
+    fig-dpi: 200
+    code-overflow: wrap
+    rights: "Copyright 2026 Dave Rosenman. Text licensed CC BY-NC-ND 4.0; code MIT."
+    lang: en
+
   # --- KDP paperback, 7 x 10 in trim, no bleed ---
   pdf:
     documentclass: scrbook

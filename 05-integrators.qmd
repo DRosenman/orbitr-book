@@ -15,8 +15,10 @@ Taylor's theorem is the whole toolkit. For a smooth trajectory,
 
 $$
 \begin{aligned}
-\mathbf{x}(t+\Delta t) &= \mathbf{x} + \mathbf{v}\,\Delta t + \tfrac12\,\mathbf{a}\,\Delta t^2 + \tfrac16\,\dot{\mathbf{a}}\,\Delta t^3 + O(\Delta t^4), \\
-\mathbf{v}(t+\Delta t) &= \mathbf{v} + \mathbf{a}\,\Delta t + \tfrac12\,\dot{\mathbf{a}}\,\Delta t^2 + O(\Delta t^3),
+\mathbf{x}(t+\Delta t) &= \mathbf{x} + \mathbf{v}\,\Delta t + \tfrac12\,\mathbf{a}\,\Delta t^2 \\
+&\quad + \tfrac16\,\dot{\mathbf{a}}\,\Delta t^3 + O(\Delta t^4), \\
+\mathbf{v}(t+\Delta t) &= \mathbf{v} + \mathbf{a}\,\Delta t + \tfrac12\,\dot{\mathbf{a}}\,\Delta t^2 \\
+&\quad + O(\Delta t^3),
 \end{aligned}
 $$ {#eq-taylor}
 
@@ -40,7 +42,10 @@ Both updates truncate @eq-taylor after the first power of $\Delta t$, so the loc
 It is also wrong for orbits in a way that halving the step does not fix. Consider a body on a circular orbit, where $\mathbf{v} \perp \mathbf{x}$ and $\mathbf{a} \perp \mathbf{v}$. After one Euler step,
 
 $$
-|\mathbf{x}_{n+1}|^2 = |\mathbf{x}_n|^2 + 2\Delta t\,\mathbf{x}_n\cdot\mathbf{v}_n + \Delta t^2 |\mathbf{v}_n|^2 = r^2 + v^2\Delta t^2,
+\begin{aligned}
+|\mathbf{x}_{n+1}|^2 &= |\mathbf{x}_n|^2 + 2\Delta t\,\mathbf{x}_n\cdot\mathbf{v}_n + \Delta t^2 |\mathbf{v}_n|^2 \\
+&= r^2 + v^2\Delta t^2,
+\end{aligned}
 $$
 
 so the body ends the step slightly farther out, and
@@ -54,10 +59,12 @@ so it also ends the step slightly faster. Farther out means higher potential ene
 There is a cleaner way to see what is going on, using the simplest oscillating system there is: a mass on a spring, $\ddot{x} = -\omega^2 x$, with state $(x, v)$. One Euler step is a linear map,
 
 $$
+\begin{gathered}
 \begin{pmatrix} x_{n+1} \\ v_{n+1} \end{pmatrix}
 = \underbrace{\begin{pmatrix} 1 & \Delta t \\ -\omega^2\Delta t & 1 \end{pmatrix}}_{M_{\mathrm{E}}}
-\begin{pmatrix} x_n \\ v_n \end{pmatrix},
-\qquad \det M_{\mathrm{E}} = 1 + \omega^2\Delta t^2.
+\begin{pmatrix} x_n \\ v_n \end{pmatrix}, \\
+\det M_{\mathrm{E}} = 1 + \omega^2\Delta t^2.
+\end{gathered}
 $$ {#eq-euler-matrix}
 
 The determinant of a linear map is the factor by which it scales areas. The true dynamics of the oscillator carries any region of the $(x, v)$ plane around an ellipse without changing its area, a fact that holds for every Hamiltonian system and is known as Liouville's theorem. Euler's map scales area by $1 + \omega^2\Delta t^2 > 1$ on every step. The oscillator's energy is proportional to the area of the ellipse it traces in the $(x, v)$ plane, so a map that inflates areas inflates energies. Nothing about that depends on $\Delta t$ being large.
@@ -76,8 +83,10 @@ $$ {#eq-euler-cromer}
 The velocity is updated first, and the position update uses the *new* velocity. This is `method = "euler_cromer"`, also called the semi-implicit Euler method or symplectic Euler. Its local error is still $O(\Delta t^2)$: it is a first-order method, no more accurate than plain Euler by the usual grading. But redo the oscillator calculation. Substituting the first line into the second, $x_{n+1} = x_n + (v_n - \omega^2 x_n \Delta t)\Delta t$, so
 
 $$
-M_{\mathrm{EC}} = \begin{pmatrix} 1 - \omega^2\Delta t^2 & \Delta t \\ -\omega^2\Delta t & 1 \end{pmatrix},
-\qquad \det M_{\mathrm{EC}} = (1 - \omega^2\Delta t^2) + \omega^2\Delta t^2 = 1.
+\begin{aligned}
+M_{\mathrm{EC}} &= \begin{pmatrix} 1 - \omega^2\Delta t^2 & \Delta t \\ -\omega^2\Delta t & 1 \end{pmatrix}, \\
+\det M_{\mathrm{EC}} &= (1 - \omega^2\Delta t^2) + \omega^2\Delta t^2 = 1.
+\end{aligned}
 $$ {#eq-ec-matrix}
 
 Exactly one. The Euler-Cromer map preserves area, for every $\Delta t$, just as the true dynamics does. An integrator with this property is called *symplectic*. (In one spatial dimension, symplectic means area-preserving; in more dimensions it is a slightly stronger condition that reduces to the same idea.) A symplectic integrator cannot have the systematic energy drift that Euler has, because energy drift is area growth. Its energy error oscillates, and for a small enough step it stays bounded forever.
@@ -101,8 +110,10 @@ $$
 with local error $O(\Delta t^3)$. For the velocity, the troublesome term is $\tfrac12\dot{\mathbf{a}}\Delta t^2$. We cannot compute $\dot{\mathbf{a}}$ directly, but having just computed $\mathbf{x}_{n+1}$, we can compute $\mathbf{a}_{n+1} = \mathbf{a}(\mathbf{x}_{n+1})$, and then approximate the derivative by the difference quotient $\dot{\mathbf{a}} \approx (\mathbf{a}_{n+1} - \mathbf{a}_n)/\Delta t$. Substituting,
 
 $$
-\mathbf{v}_{n+1} = \mathbf{v}_n + \mathbf{a}_n\Delta t + \tfrac12(\mathbf{a}_{n+1} - \mathbf{a}_n)\Delta t
-= \mathbf{v}_n + \tfrac12(\mathbf{a}_n + \mathbf{a}_{n+1})\Delta t.
+\begin{aligned}
+\mathbf{v}_{n+1} &= \mathbf{v}_n + \mathbf{a}_n\Delta t + \tfrac12(\mathbf{a}_{n+1} - \mathbf{a}_n)\Delta t \\
+&= \mathbf{v}_n + \tfrac12(\mathbf{a}_n + \mathbf{a}_{n+1})\Delta t.
+\end{aligned}
 $$
 
 Together:
@@ -120,11 +131,13 @@ This is **Velocity Verlet**, `method = "verlet"`. Position first, then the new a
 Second order is nice, but it is not why the method is the default. Redo the oscillator one more time. With $\mathbf{a} = -\omega^2 x$, the position update is $x_{n+1} = (1 - \tfrac12\omega^2\Delta t^2)\,x_n + \Delta t\, v_n$, and substituting into the velocity update gives, after a few lines of algebra,
 
 $$
+\begin{gathered}
 M_{\mathrm{VV}} = \begin{pmatrix}
 1 - \tfrac12\omega^2\Delta t^2 & \Delta t \\[2pt]
 -\omega^2\Delta t\left(1 - \tfrac14\omega^2\Delta t^2\right) & 1 - \tfrac12\omega^2\Delta t^2
-\end{pmatrix},
-\qquad \det M_{\mathrm{VV}} = 1.
+\end{pmatrix}, \\
+\det M_{\mathrm{VV}} = 1.
+\end{gathered}
 $$ {#eq-vv-matrix}
 
 (Multiply out the determinant: the $\omega^2\Delta t^2$ and $\omega^4\Delta t^4$ terms cancel exactly.) Velocity Verlet is symplectic. It is also *time-reversible*: if you take a step forward and then a step backward with the velocity reversed, you land exactly where you started, which is a symmetry the true equations of motion have and Euler and Euler-Cromer do not. Symplectic, time-reversible, and second order, at the cost of a second acceleration evaluation per step. (orbitr computes $\mathbf{a}_n$ at the top of each step and $\mathbf{a}_{n+1}$ after the position update, so a Verlet step costs two force evaluations to Euler-Cromer's one. Since $\mathbf{a}_{n+1}$ is the next step's $\mathbf{a}_n$, an implementation that kept it would pay for only one; Chapter 15 comes back to this.) For gravitational dynamics, that combination is very hard to beat.
@@ -150,9 +163,11 @@ No velocities appear at all, and the local error in position is $O(\Delta t^4)$,
 **The leapfrog, or kick-drift-kick, form.** Split the velocity update of @eq-verlet in half, doing the first half before the position update and the second half after:
 
 $$
-\mathbf{v}_{n+\frac12} = \mathbf{v}_n + \tfrac12\mathbf{a}_n\Delta t, \qquad
-\mathbf{x}_{n+1} = \mathbf{x}_n + \mathbf{v}_{n+\frac12}\Delta t, \qquad
-\mathbf{v}_{n+1} = \mathbf{v}_{n+\frac12} + \tfrac12\mathbf{a}_{n+1}\Delta t.
+\begin{aligned}
+\mathbf{v}_{n+\frac12} &= \mathbf{v}_n + \tfrac12\mathbf{a}_n\Delta t, \\
+\mathbf{x}_{n+1} &= \mathbf{x}_n + \mathbf{v}_{n+\frac12}\Delta t, \\
+\mathbf{v}_{n+1} &= \mathbf{v}_{n+\frac12} + \tfrac12\mathbf{a}_{n+1}\Delta t.
+\end{aligned}
 $$ {#eq-leapfrog}
 
 Substitute the first line into the second and you recover the position update of @eq-verlet; substitute it into the third and you recover the velocity update. The three forms are algebraically identical. The leapfrog form makes the kick-drift-kick structure explicit, and like Euler-Cromer it is a composition of exact flows, which is the structural reason it is symplectic. Astrophysicists usually say "leapfrog"; chemists say "velocity Verlet"; numerical analysts say "Störmer-Verlet." They are all talking about @eq-verlet.
